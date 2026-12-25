@@ -1,0 +1,12 @@
+{
+  "name": "zachdaniel",
+  "description": "Claude Code plugins by Zach Daniel",
+  "owner": { "name": "Zach Daniel" },
+  "plugins": [
+    {
+      "name": "rex-review",
+      "source": "./plugins/rex-review",
+      "description": "Review GitHub PRs with Claude beside you in Rex"
+    }
+  ]
+}

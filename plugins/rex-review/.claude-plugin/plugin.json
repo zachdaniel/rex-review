@@ -1,0 +1,9 @@
+{
+  "name": "rex-review",
+  "description": "Review GitHub PRs with Claude beside you in Rex: ask about code you select, or get walked through the change",
+  "author": {
+    "name": "Zach Daniel"
+  },
+  "repository": "https://github.com/zachdaniel/rex-review",
+  "license": "MIT"
+}
