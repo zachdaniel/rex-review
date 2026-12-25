@@ -10,7 +10,7 @@ const gh = (...args) => execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 
 // Line numbers GitHub's diff shows, as "L12" and "R12", by file. "+12" is an added line.
 function diffLines(repo, pr) {
   const files = new Map();
-  for (const line of gh('api', '--paginate', `repos/${repo}/pulls/${pr}/files`, '--jq', '.[] | {filename, patch} | tojson').trim().split('\n')) {
+  for (const line of gh('api', '--paginate', `repos/${repo}/pulls/${pr}/files`, '--jq', '.[] | {filename, patch} | tojson').split('\n').filter(Boolean)) {
     const { filename, patch } = JSON.parse(line), seen = new Set();
     let l = 0, r = 0;
     for (const x of (patch ?? '').split('\n')) {
@@ -40,7 +40,7 @@ function prepare(t) {
     }
     s.context = [s.context ?? []].flat();
     for (const c of s.context) {
-    if (!c.path || !Number.isInteger(c.from) || !(c.to >= c.from) || c.to - c.from > 40) { bad('context needs path, from and to, at most 40 lines'); continue; }
+    if (!c.path || !Number.isInteger(c.from) || !(c.to >= c.from) || c.to - c.from >= 40) { bad('context needs path, from and to, at most 40 lines'); continue; }
     try {
       if (!head) {
         const [h, b] = gh('api', `repos/${t.repo}/pulls/${t.pr}`, '--jq', '.head.sha + " " + .base.sha').trim().split(' ');
@@ -74,6 +74,7 @@ if (realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [cmd, arg] = process.argv.slice(2), block = process.env.REX_BLOCK;
   let t;
   try {
+    if (!block) throw new Error('$REX_BLOCK is not set: run this from a Rex pane');
     if (cmd === 'load') {
       t = store(block, { ...prepare(JSON.parse(readFileSync(arg, 'utf8'))), i: 0 });
     } else if (cmd === 'status') t = load(block, 'tour');

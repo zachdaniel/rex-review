@@ -13,6 +13,7 @@ const works = (cmd, ...args) => { try { execFileSync(cmd, args, { stdio: 'ignore
 const missing = [];
 if (typeof WebSocket === 'undefined') missing.push(`Node 22 or newer (this is ${process.version})`);
 if (!works('rex', 'version')) missing.push('the Rex command line tool, `rex`');
+else if (!sh('rex', 'send', '--help').includes('--submit')) missing.push('Rex 1.0.2 or newer: this `rex` has no `rex send --submit`');
 else if (!claude) missing.push('a Rex pane: Claude Code has to be running inside Rex');
 else if (!works('rex', 'session', 'inspect', claude, '--json')) missing.push('a reachable Rex pane: $REX_BLOCK is out of date, so restart Claude Code in Rex');
 if (!works('terminal-browser', '--version')) missing.push('terminal-browser');
@@ -24,7 +25,8 @@ if (arg === '--check') { console.log('ready'); process.exit(0); }
 let view;
 try { view = JSON.parse(sh('gh', 'pr', 'view', ...(arg ? [arg] : []), '--json', 'url,number,title,headRefOid,baseRefName')); }
 catch { fail('gh could not open that PR (its message is above)'); }
-const repo = /github\.com\/([^/]+\/[^/]+)\/pull/.exec(view.url)[1], url = view.url + '/files';
+const repo = /^https:\/\/github\.com\/([^/]+\/[^/]+)\/pull/.exec(view.url)?.[1], url = view.url + '/files';
+if (!repo) fail(`only github.com PRs work, not ${view.url}`);
 const browser = () => JSON.parse(sh('terminal-browser', 'ls', '--json')).browsers.find(b => b.inCurrentTab);
 let b = browser();
 if (!b) sh('terminal-browser', 'open', url, '--split', 'right');

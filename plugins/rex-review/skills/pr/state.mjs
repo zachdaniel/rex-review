@@ -7,8 +7,9 @@ export const load = (block, name) => { try { return JSON.parse(readFileSync(file
 export function save(block, name, value) {
   const f = file(block, name);
   mkdirSync(join(f, '..'), { recursive: true });
-  writeFileSync(f + '.tmp', JSON.stringify(value));
-  renameSync(f + '.tmp', f);
+  const tmp = `${f}.${process.pid}.tmp`; // the watcher and tour.mjs can save at once
+  writeFileSync(tmp, JSON.stringify(value));
+  renameSync(tmp, f);
   return value;
 }
 export const remove = (block, name) => rmSync(file(block, name), { force: true });

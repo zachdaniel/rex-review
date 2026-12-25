@@ -87,10 +87,10 @@ setInterval(() => {
 
 function attach(t) {
   const ws = new WebSocket(t.webSocketDebuggerUrl); let id = 0; const waiting = new Map();
-    const call = (method, params = {}) => new Promise((ok, no) => { waiting.set(++id, { ok, no }); ws.send(JSON.stringify({ id, method, params })); });
+    const call = (method, params = {}) => new Promise((ok, no) => { if (ws.readyState !== WebSocket.OPEN) return no(new Error('tab closed')); waiting.set(++id, { ok, no }); ws.send(JSON.stringify({ id, method, params })); });
   const tab = { call, ctx: null };
   tabs.set(t.id, tab);
-  ws.onclose = () => tabs.delete(t.id);
+  ws.onclose = () => { tabs.delete(t.id); for (const w of waiting.values()) w.no(new Error('tab closed')); waiting.clear(); };
   ws.onerror = () => {};
   ws.onmessage = async ({ data }) => {
     const m = JSON.parse(data);

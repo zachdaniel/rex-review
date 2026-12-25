@@ -21,7 +21,7 @@ Claude doesn't post to GitHub unless you ask it to.
 
 ## Requirements
 
-- Claude Code running inside Rex
+- Claude Code running inside Rex 1.0.2 or newer
 - terminal-browser
 - The GitHub CLI, logged in (`gh auth login`)
 - Node 22 or newer
