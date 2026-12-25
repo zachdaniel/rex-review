@@ -1,5 +1,9 @@
 # rex-review
 
+[![Opening a PR beside Claude, stepping through a walkthrough of the change, then selecting code and asking about it](https://raw.githubusercontent.com/zachdaniel/rex-review/media/demo.gif)](https://github.com/zachdaniel/rex-review/blob/media/demo.mp4)
+
+*Sped up. [Watch the full video](https://github.com/zachdaniel/rex-review/blob/media/demo.mp4) (6 minutes, no sound).*
+
 Review GitHub PRs yourself, with Claude beside you. It's a Claude Code plugin for
 people who work in [Rex](https://www.superlogical.com/rex).
 
